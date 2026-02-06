@@ -1,0 +1,10 @@
+[gd_resource type="FontVariation" load_steps=2 format=3 uid="uid://bucy100rjce2x"]
+
+[ext_resource type="FontFile" uid="uid://by8oq5mcicjat" path="res://Assets/Font/PermanentMarker.ttf" id="1_vf4ie"]
+
+[resource]
+base_font = ExtResource("1_vf4ie")
+opentype_features = {
+1667329140: 0
+}
+spacing_glyph = 2

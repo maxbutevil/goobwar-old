@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bx2uv50gfst32"]
+
+[ext_resource type="PackedScene" uid="uid://73cu02j21h8s" path="res://Scenes/Instances/Entity/enemy.tscn" id="1_to1b0"]
+
+[node name="Enemy" instance=ExtResource("1_to1b0")]
+speed = 580.0
+acceleration_linear = 3.0
+acceleration_constant = 40.0

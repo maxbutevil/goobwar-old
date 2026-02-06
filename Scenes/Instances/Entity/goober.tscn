@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://bdtdim1di7f1t"]
+
+[ext_resource type="PackedScene" uid="uid://b6th6fpkxqxoj" path="res://Scenes/Instances/Entity/entity.tscn" id="1_obx8s"]
+[ext_resource type="Script" path="res://Scripts/Instances/Entity/Goober/goober.gd" id="2_2854o"]
+
+[node name="Goober" node_paths=PackedStringArray("active_timer", "collision_proxy") instance=ExtResource("1_obx8s")]
+z_index = 1
+collision_layer = 2
+script = ExtResource("2_2854o")
+initial_contact_damage = 12.0
+resting_contact_damage = 8.0
+initial_contact_push_power = 400.0
+resting_contact_push_power = 200.0
+active_time = 1.8
+throw_speed = 1000.0
+throw_speed_sensitivity = 0.4
+deceleration_linear = 2.4
+deceleration_constant = 100.0
+active_timer = NodePath("ActiveTimer")
+collision_proxy = NodePath("Proxy")
+
+[node name="Proxy" type="Area2D" parent="." index="2"]
+collision_layer = 2
+
+[node name="ActiveTimer" type="Timer" parent="." index="3"]

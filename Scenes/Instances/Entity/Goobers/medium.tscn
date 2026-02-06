@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://ckq2bomj35cfm"]
+
+[ext_resource type="PackedScene" uid="uid://bdtdim1di7f1t" path="res://Scenes/Instances/Entity/goober.tscn" id="1_qy5ve"]
+[ext_resource type="Texture2D" uid="uid://ccch3p1diova4" path="res://icon.svg" id="2_bpp5w"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6m3br"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_bpp5w")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wcoog"]
+radius = 24.0
+
+[node name="Goober" instance=ExtResource("1_qy5ve")]
+contact_monitor = false
+initial_contact_damage = 16.0
+deceleration_constant = 200.0
+
+[node name="Sprite" parent="." index="0"]
+scale = Vector2(0.36, 0.36)
+sprite_frames = SubResource("SpriteFrames_6m3br")
+
+[node name="CollisionShape" parent="." index="1"]
+shape = SubResource("CircleShape2D_wcoog")

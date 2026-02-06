@@ -1,0 +1,16 @@
+res://Scenes/Stage/game.tscn
+res://Modules/Transition/Shaders/squares.gdshader
+res://Modules/Transition/Shaders/transition.gdshader
+res://Modules/Transition/Shaders/squares_spicy.gdshader
+res://Scripts/Instances/Entity/Enemy/splitter.gd
+res://Scenes/Stage/battle.tscn
+res://Scenes/Instances/Entity/entity.tscn
+res://Modules/Transition/transition.tscn
+res://Scenes/Instances/Entity/enemy.tscn
+res://Scenes/Instances/Entity/player.tscn
+res://Scenes/Instances/Entity/castle.tscn
+res://Scenes/Instances/Entity/Goobers/medium.tscn
+res://Scenes/Instances/Entity/Goobers/large.tscn
+res://Scenes/Instances/Entity/Goobers/small.tscn
+res://Scenes/Instances/Entity/goober.tscn
+res://Scenes/Instances/Entity/Enemies/splitter.tscn

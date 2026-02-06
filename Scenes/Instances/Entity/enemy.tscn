@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://73cu02j21h8s"]
+
+[ext_resource type="PackedScene" uid="uid://b6th6fpkxqxoj" path="res://Scenes/Instances/Entity/entity.tscn" id="1_akm1d"]
+[ext_resource type="Script" path="res://Scripts/Instances/Entity/Enemy/enemy.gd" id="2_vbntc"]
+[ext_resource type="Texture2D" uid="uid://ccch3p1diova4" path="res://icon.svg" id="3_2d0rl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_fmppw"]
+friction = 0.2
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qxi8v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2d0rl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_858ds"]
+radius = 32.0
+
+[node name="Enemy" instance=ExtResource("1_akm1d")]
+collision_layer = 4
+collision_mask = 6
+physics_material_override = SubResource("PhysicsMaterial_fmppw")
+custom_integrator = true
+script = ExtResource("2_vbntc")
+max_health = 36.0
+speed = 540.0
+acceleration_linear = 2.0
+acceleration_constant = 20.0
+contact_damage = 10.0
+contact_push_power = 500.0
+immunity_time = 0.3
+score_value = 1
+
+[node name="Sprite" parent="." index="0"]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_qxi8v")
+
+[node name="CollisionShape" parent="." index="1"]
+shape = SubResource("CircleShape2D_858ds")
+
+[node name="NavigationAgent" type="NavigationAgent2D" parent="." index="2"]
+avoidance_enabled = true
+max_speed = 1.0
+avoidance_layers = 0
+debug_enabled = true

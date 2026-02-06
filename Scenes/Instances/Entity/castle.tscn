@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3 uid="uid://dbx4cvv652om4"]
+
+[ext_resource type="PackedScene" uid="uid://b6th6fpkxqxoj" path="res://Scenes/Instances/Entity/entity.tscn" id="1_cvmqb"]
+[ext_resource type="Texture2D" uid="uid://diultv7ndh2ss" path="res://Assets/Castle/castle01.png" id="2_iwbsi"]
+[ext_resource type="Script" path="res://Scripts/Instances/Entity/castle.gd" id="2_t4rdy"]
+[ext_resource type="Texture2D" uid="uid://bbdgnh05a5d5u" path="res://Assets/Castle/castle02.png" id="3_74ydt"]
+[ext_resource type="Texture2D" uid="uid://cj5mssmcky5y1" path="res://Assets/Castle/castle03.png" id="4_hitba"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rs3ej"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_iwbsi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_74ydt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_hitba")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="Castle" node_paths=PackedStringArray("player_detector", "player_detector_shape") instance=ExtResource("1_cvmqb")]
+z_index = -1
+script = ExtResource("2_t4rdy")
+radius = 400.0
+time = 3.0
+player_detector = NodePath("PlayerDetector")
+player_detector_shape = NodePath("PlayerDetector/PlayerDetectorShape")
+
+[node name="Sprite" parent="." index="0"]
+scale = Vector2(0.08, 0.08)
+sprite_frames = SubResource("SpriteFrames_rs3ej")
+frame_progress = 0.10132
+
+[node name="CollisionShape" parent="." index="1"]
+disabled = true
+
+[node name="PlayerDetector" type="Area2D" parent="." index="2"]
+collision_layer = 0
+
+[node name="PlayerDetectorShape" type="CollisionShape2D" parent="PlayerDetector" index="0"]

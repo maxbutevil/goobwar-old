@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://c2f44ipf6av4a"]
+
+[ext_resource type="Script" path="res://Scripts/Instances/Entity/player.gd" id="1_1p6ir"]
+[ext_resource type="Texture2D" uid="uid://ccch3p1diova4" path="res://icon.svg" id="2_3vjn3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bc6ip"]
+radius = 12.0
+
+[node name="Player" type="RigidBody2D"]
+mass = 10.0
+can_sleep = false
+script = ExtResource("1_1p6ir")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bc6ip")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = false
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_3vjn3")

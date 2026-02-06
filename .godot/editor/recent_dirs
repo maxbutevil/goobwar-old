@@ -1,0 +1,5 @@
+res://Scenes/Instances/Entity
+res://Scenes/Instances/Entity/Enemies
+res://Scenes/Instances/Entity/Goobers
+res://Scripts/Autoload
+res://Scripts/Instances/Entity

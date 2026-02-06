@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://dv3cmxfsdhpkj"]
+
+[ext_resource type="PackedScene" uid="uid://73cu02j21h8s" path="res://Scenes/Instances/Entity/enemy.tscn" id="1_410er"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yen6e"]
+radius = 52.0
+
+[node name="Enemy" instance=ExtResource("1_410er")]
+mass = 2.0
+max_health = 64.0
+speed = 550.0
+acceleration_constant = 30.0
+
+[node name="Sprite" parent="." index="0"]
+scale = Vector2(0.8, 0.8)
+
+[node name="CollisionShape" parent="." index="1"]
+shape = SubResource("CircleShape2D_yen6e")

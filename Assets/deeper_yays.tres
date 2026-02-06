@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" load_steps=3 format=3 uid="uid://ds1x04fd7ftig"]
+
+[ext_resource type="AudioStream" uid="uid://d22qjn267aixl" path="res://Assets/yay3.wav" id="1_63exe"]
+[ext_resource type="AudioStream" uid="uid://de6r4m0t86e72" path="res://Assets/yay4.wav" id="2_hik8w"]
+
+[resource]
+streams_count = 2
+stream_0/stream = ExtResource("1_63exe")
+stream_0/weight = 1.0
+stream_1/stream = ExtResource("2_hik8w")
+stream_1/weight = 1.0

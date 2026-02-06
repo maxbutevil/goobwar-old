@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://cx6dpu1pbdf8o"]
+
+[ext_resource type="Script" path="res://Scripts/Stages/game.gd" id="1_c6u2t"]
+[ext_resource type="PackedScene" uid="uid://2acfrvu3p0mx" path="res://Modules/Transition/transition.tscn" id="2_q4g2f"]
+[ext_resource type="Shader" path="res://Modules/Transition/Shaders/squares.gdshader" id="3_g0dsw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6dp6p"]
+shader = ExtResource("3_g0dsw")
+shader_parameter/progress = 0.114
+shader_parameter/screen_size = Vector2(640, 360)
+shader_parameter/square_size = 20.0
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c6u2t")
+
+[node name="TransitionLayer" type="CanvasLayer" parent="."]
+
+[node name="Transition" parent="TransitionLayer" instance=ExtResource("2_q4g2f")]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_6dp6p")
+_shader = ExtResource("3_g0dsw")
